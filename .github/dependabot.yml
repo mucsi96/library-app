@@ -34,6 +34,11 @@ updates:
     directory: /server
     patterns: ["*"]
     multi-ecosystem-group: all-dependencies
+    ignore:
+      # openai-java 5 breaks Spring AI's OpenAI chat model at runtime. Review
+      # when a Spring AI release is built against openai-java 5.
+      - dependency-name: "com.openai:*"
+        versions: [">=5"]
   - package-ecosystem: docker
     directories:
       - /mock_openai_server

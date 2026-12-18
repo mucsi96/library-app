@@ -109,7 +109,10 @@
     <dependency>
       <groupId>com.openai</groupId>
       <artifactId>openai-java-client-okhttp</artifactId>
-      <version>5.0.1</version>
+      <!-- Stay on 4.x: Spring AI's OpenAI chat model is compiled against
+           openai-java 4.x and fails at runtime with NoSuchMethodError on v5
+           (getters now return Optional). See .github/dependabot.yml. -->
+      <version>4.119.0</version>
     </dependency>
     <!-- Required by Spring AI's BeanOutputConverter (structured output) -->
     <dependency>
