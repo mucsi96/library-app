@@ -33,7 +33,7 @@ CLIENT_ORIGIN=$(jq -er '.hostname | select(test("^[a-z0-9.-]+\\.web\\.core\\.win
 echo "Updating Helm repositories..."
 helm repo add mucsi96 https://mucsi96.github.io/k8s-helm-charts --force-update
 
-springAppChartVersion=37.0.0
+springAppChartVersion=38.0.0
 staticClientAppChartVersion=5.0.0
 helm status "$AUTH_RELEASE" --namespace library >/dev/null
 helm show chart mucsi96/spring-app --version "$springAppChartVersion" >/dev/null
@@ -55,7 +55,6 @@ helm upgrade $SERVER_RELEASE_NAME mucsi96/spring-app \
     --version $springAppChartVersion \
     --set-string image="$SERVER_IMAGE" \
     --set host=$HOSTNAME \
-    --set basePath=/api \
     --set-json auth="$PROXY_AUTH" \
     --set clientId=$API_CLIENT_ID \
     --set serviceAccountName=library-api-workload-identity \
