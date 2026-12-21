@@ -30,7 +30,7 @@ public class ImportJobController {
 
   private final ImportJobService importJobService;
 
-  @GetMapping("/import-jobs")
+  @GetMapping("/api/import-jobs")
   @PreAuthorize("hasAuthority('APPROLE_readItems')")
   public List<ImportJobResponse> getImportJobs() {
     return importJobService.getVisibleJobs();
@@ -41,7 +41,7 @@ public class ImportJobController {
    * one is generated. Cached only briefly — it is deleted once the import
    * completes.
    */
-  @GetMapping("/import-jobs/{reference}/photo")
+  @GetMapping("/api/import-jobs/{reference}/photo")
   @PreAuthorize("hasAuthority('APPROLE_readItems')")
   public ResponseEntity<byte[]> getImportPhoto(@PathVariable UUID reference) {
     PhotoData photo = importJobService.getFrontPhoto(reference);
@@ -52,14 +52,14 @@ public class ImportJobController {
         .body(photo.data());
   }
 
-  @PostMapping("/import-jobs/{reference}/retry")
+  @PostMapping("/api/import-jobs/{reference}/retry")
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public ImportJobResponse retryImport(@PathVariable UUID reference) {
     return importJobService.retry(reference);
   }
 
   /** The manually typed ISBN for an import whose photos had no readable one. */
-  @PostMapping("/import-jobs/{reference}/isbn")
+  @PostMapping("/api/import-jobs/{reference}/isbn")
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public ImportJobResponse submitIsbn(
       @PathVariable UUID reference,
@@ -67,7 +67,7 @@ public class ImportJobController {
     return importJobService.submitIsbn(reference, request.isbn());
   }
 
-  @DeleteMapping("/import-jobs/{reference}")
+  @DeleteMapping("/api/import-jobs/{reference}")
   @ResponseStatus(HttpStatus.NO_CONTENT)
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public void dismissImport(@PathVariable UUID reference) {

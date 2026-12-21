@@ -69,7 +69,6 @@ All host-exposed ports use the **xx50–xx59** range for their last two digits t
 | 8054 | Spring Boot server   | Test pod (internal, behind Traefik) |
 | 8150 | Traefik (web)        | Test pod                            |
 | 8151 | Traefik (admin)      | Test pod                            |
-| 8152 | Spring Actuator      | Local dev & test                    |
 
 ## Development Environment
 

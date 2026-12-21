@@ -31,7 +31,7 @@ merging this application PR. The legacy SPA registration and its client-id
 secret are retained through the rollout window.
 
 Deploy reads `forward-auth-config` and `client-storage-config` from the app vault,
-requires the auth Helm release to exist, and uses pinned spring-app 37.0.0 and
+requires the auth Helm release to exist, and uses pinned spring-app 38.0.0 and
 static-client-app 5.0.0 charts with `--reset-values`. The API registration,
 OpenAI integration, schema/migrations, workload identity, library-app-pvc,
 storage mount, heap and memory limits retain their contracts.
