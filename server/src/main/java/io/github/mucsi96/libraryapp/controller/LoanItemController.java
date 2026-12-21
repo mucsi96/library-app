@@ -37,7 +37,7 @@ public class LoanItemController {
   private final ThumbnailService thumbnailService;
   private final ImportJobService importJobService;
 
-  @GetMapping("/items")
+  @GetMapping("/api/items")
   @PreAuthorize("hasAuthority('APPROLE_readItems')")
   public List<LoanItemResponse> getItems() {
     return loanItemService.getItems();
@@ -50,7 +50,7 @@ public class LoanItemController {
    * where the item lives: a library from the predefined list, or — when
    * {@code library} is omitted — their own shelf.
    */
-  @PostMapping("/items/import")
+  @PostMapping("/api/items/import")
   @ResponseStatus(HttpStatus.ACCEPTED)
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public ImportJobResponse importItem(
@@ -64,25 +64,25 @@ public class LoanItemController {
    * Bulk due-date change for the items selected in the loans list, so a
    * stack renewed at the counter is updated in one go.
    */
-  @PutMapping("/items/due-date")
+  @PutMapping("/api/items/due-date")
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public List<LoanItemResponse> setDueDate(@Valid @RequestBody UpdateDueDateRequest request) {
     return loanItemService.setDueDate(request.ids(), request.dueDate());
   }
 
-  @PutMapping("/items/{id}/status")
+  @PutMapping("/api/items/{id}/status")
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public LoanItemResponse setStatus(@PathVariable Long id, @Valid @RequestBody UpdateStatusRequest request) {
     return loanItemService.setStatus(id, request.status());
   }
 
-  @PutMapping("/items/{id}/library")
+  @PutMapping("/api/items/{id}/library")
   @PreAuthorize("hasAuthority('APPROLE_writeItems')")
   public LoanItemResponse setLibrary(@PathVariable Long id, @RequestBody UpdateLibraryRequest request) {
     return loanItemService.setLibrary(id, request.library());
   }
 
-  @GetMapping(value = "/thumbnails/{isbn:\\d{13}}", produces = MediaType.IMAGE_JPEG_VALUE)
+  @GetMapping(value = "/api/thumbnails/{isbn:\\d{13}}", produces = MediaType.IMAGE_JPEG_VALUE)
   @PreAuthorize("hasAuthority('APPROLE_readItems')")
   public ResponseEntity<byte[]> getThumbnail(@PathVariable String isbn) {
     if (!thumbnailService.hasThumbnail(isbn)) {
